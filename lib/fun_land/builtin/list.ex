@@ -32,13 +32,11 @@ defmodule FunLand.Builtin.List do
     list_a ++ list_b
   end
 
-  use FunLand.Reducible
+  use FunLand.Traversable
 
   def reduce(list, acc, fun) do
     :lists.foldr(fun, acc, list)
   end
-
-  use FunLand.Traversable
 
   @doc """
 

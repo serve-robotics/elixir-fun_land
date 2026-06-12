@@ -45,12 +45,12 @@ defmodule FunLand.Builtin do
 
   @doc false
   def module_exports_function?(module_name, fun, arity) do
-    case Code.ensure_compiled?(module_name) do
-      true ->
+    case Code.ensure_compiled(module_name) do
+      {:module, _} ->
         Enum.find(module_name.module_info(:exports), false, fn elem -> elem == {fun, arity} end) &&
           true
 
-      false ->
+      {:error, _} ->
         Module.defines?(module_name, {fun, arity})
     end
   end

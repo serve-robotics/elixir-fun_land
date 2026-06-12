@@ -32,7 +32,7 @@ defmodule FunLand.Semicombinable do
   """
 
   @type semicombinable(a) :: FunLand.adt(a)
-  @callback semicombine(semicombinable(a), semicombinable(a)) :: semicombinable(a) when a: any
+  @callback combine(semicombinable(a), semicombinable(a)) :: semicombinable(a) when a: any
 
   def __using__(_opts) do
     quote do

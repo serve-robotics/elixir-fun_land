@@ -86,7 +86,7 @@ defmodule FunLand.Combinable do
   end
 
   # custom modules
-  def empty(combinable_module) when is_atom(combinable_module), do: combinable_module.empty
+  def empty(combinable_module) when is_atom(combinable_module), do: combinable_module.empty()
 
   # Stdlib structs
   for {stdlib_module, module} <- FunLand.Builtin.__stdlib_struct_modules__() do
@@ -96,7 +96,7 @@ defmodule FunLand.Combinable do
   end
 
   # Custom structs
-  def empty(%combinable_module{}), do: combinable_module.empty
+  def empty(%combinable_module{}), do: combinable_module.empty()
 
   # stdlib types
   use FunLand.Helper.GuardMacros
